@@ -31,7 +31,7 @@ So, hopefully the system architecture would be splited decision making into two 
 
 ### PoC System Architecture (CBT)
 
-  * A Fast Loop for signal generation and DDS pre-processing (Sub-millisecond PHY Layer in C++): Which handles multi-user MIMO beamforming, OFDM/OTFS waveform generation, channel estimation, and radar range Doppler processing using compiled PyTorch (LibTorch) or TensorRT models.
+  * A Fast Loop for signal generation and DDS pre-processing (Sub-millisecond PHY Layer in C++): Which handles multi-user MIMO beamforming, OFDM waveform generation, channel estimation, and radar range Doppler processing using compiled PyTorch (LibTorch) or TensorRT models.
     
   * A Slow Loop (Semantic & MLOps Plane in Python): Which monitors high-level KPIs (communication SINR, radar Cramér-Rao Bound, target clutter changes). When unexpected environmental drift is detected, the LLM interprets telemetry, updates optimization weights, or triggers fine-tuning/re-deployment of the neural beamforming model. Also, helps in automated evaluation & performance plotting.
 
