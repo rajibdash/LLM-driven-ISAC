@@ -23,8 +23,6 @@ multi-user ISAC signals will be considered for simulation work of this PoC and p
 
 ### System architecture
 
-## System Architecture
-
 ```text
 
 +---------------------------------------------------------------------------------------------------+
