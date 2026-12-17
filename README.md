@@ -1,7 +1,11 @@
-# LLM-driven-ISAC
-A Large Language Model Empowered ISAC (Integrated Sensing and Communication) System.
 
-### Summary for PoC
+<h1 align="center">LLM-driven-ISAC (PoC)</h1>
+
+<p align="center">
+  <b>A Large Language Model Empowered ISAC (Integrated Sensing and Communication) System.</b>
+</p>
+
+### Summary/Abstarct
 
 In my understanding, today Deep learning (DL) Ops has become pivotal in advancing the ISAC systems with environmental 
 drifts. However, though conventional DL models often require frequent updating or retraining to adapt to rapid changes 
