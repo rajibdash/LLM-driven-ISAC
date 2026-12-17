@@ -20,3 +20,17 @@ Hopefully, multi-user ISAC signals considered for simulation of this PoC and plo
 ### Design details, Notes, Repo directory and Simulation ideas
 
 <mark>Coming soon...</mark>
+
+The initial thinking is that LLMs cannot meet sub-millisecond physical layer (PHY)/L1 latency requirements. To build my 
+LLM-ISAC Proof of Concept (PoC), the core architectural shift is moving away from conventional Deep Learning (DL) models 
+that rely on continuous retraining (DL Ops) toward zero-shot cross-domain generalization.</br>
+
+So, hopefully the system architecture would be splited decision making into two loops: 
+* a) a fast C++ physical-layer execution engine and 
+* b) a slower Python-based semantic and MLOps control plane.
+
+### PoC System Architecture (CBT)
+
+  * A Fast Loop for signal generation and DDS pre-processing (Sub-millisecond PHY Layer in C++): Which handles multi-user MIMO beamforming, OFDM/OTFS waveform generation, channel estimation, and radar range Doppler processing using compiled PyTorch (LibTorch) or TensorRT models.
+    
+  * A Slow Loop (Semantic & MLOps Plane in Python): Which monitors high-level KPIs (communication SINR, radar Cramér-Rao Bound, target clutter changes). When unexpected environmental drift is detected, the LLM interprets telemetry, updates optimization weights, or triggers fine-tuning/re-deployment of the neural beamforming model. Also, helps in automated evaluation & performance plotting.
