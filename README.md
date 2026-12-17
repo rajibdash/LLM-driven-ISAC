@@ -73,6 +73,7 @@ LLM-ISAC-PoC/
 │       └── test_dds_fft.cpp            # Verifies 2D-FFT Delay-Doppler range/velocity peak extraction
 │
 ├── aimlops/                            # Python LLM-ISAC Core, Agents, & Evaluation
+│   ├── cli.py                          # [PYTHON EXECUTABLE] Unified `llm-isac` CLI entrypoint
 │   ├── models/
 │   │   ├── dds_transformer.py          # 3D Patch-Embedding Delay-Doppler-Spatial Transformer encoder
 │   │   ├── llm_isac_backbone.py        # Frozen LLM + Cross-Modal Signal Projector
