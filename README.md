@@ -17,9 +17,51 @@ systems. Extensive simulations will demonstrate that LLMI-ISAC achieves signific
 communication reliability, and environmental robustness, compared to state-of-the-art DL based ISAC methods. Hopefully, 
 multi-user ISAC signals will be considered for simulation work of this PoC and plotting the performance graphs as well.
 
-### System Design details, Notes, Repo directory and Simulation ideas
+## System Design details, Notes, Repo directory and Simulation ideas
 
 <mark>Coming soon...</mark>
+
+### System architecture
+
+## System Architecture
+
+```text
+
++---------------------------------------------------------------------------------------------------+
+|                             [C++ PHYSICAL LAYER & DSP ENGINE (module:physical/)]                  |
+|                                                                                                   |
+|  [Multi-User Sub-THz Channel] ---> [OFDM Resource Grid] ---> [2D-FFT Delay-Doppler-Spatial Cube]  |
+|   - Beam Squint (140 GHz)           - Control (PDCCH)         - Tensor Shape: [2, M, N_c, N_s]    |
+|   - V2X Doppler & LoS Blockage      - Pilot/Sensing (DMRS)    - Exposed via PyBind11 (Zero-Copy)  |
+|                                     - Multi-User Data (PDSCH)                                     |
++-------------------------------------------------|-------------------------------------------------+
+                                                  |  isac_cpp_phy (PyBind11 C++ <-> Python Bridge)
+                                                  |  [NOTE: It is the compiled Python extension binary (.so / .pyd)
+                                                  |  generated from the physical/ directory via CMakeLists.txt and
+                                                  |  physical/src/pybind_wrapper.cpp]
+                                                  v
++---------------------------------------------------------------------------------------------------+
+|                           [PYTHON AI AGENTS & LLM-ISAC CORE (module: aimlops/)]                   |
+|                                                                                                   |
+|   [DDS Signal Cube] ---> [3D Patch-Embedding DDS-Transformer] ---> [Cross-Modal Signal Projector] |
+|                                                                                  |                |
+|   [Telemetry & KPIs] --> [Env Monitor Agent] --> [Context Prompt Builder] -------+                |
+|                                                         |                        |                |
+|                                                         v                        v                |
+|                                         +-----------------------------------------------+         |
+|                                         |     FROZEN LLM BACKBONE (Zero-Shot Core)      |         |
+|                                         +-----------------------------------------------+         |
+|                                                         |                                         |
+|                          +------------------------------+------------------------------+          |
+|                          v                                                             v          |
+|          [Joint Sensing & CSI Output]                                 [PHY Tool Guardrails]       |
+|           - User Azimuth (AoA) & Velocity                              - Pilot Subcarrier Stride  |
+|           - Normalized Channel Gain                                    - Control/Data RE Ratio    |
++---------------------------------------------------------------------------------------------------+
+
+```
+
+---
 
 The initial thinking is that LLMs cannot meet sub-millisecond physical layer (PHY)/L1 latency requirements. To build my 
 LLM-ISAC Proof of Concept (PoC), the core architectural shift is moving away from conventional Deep Learning (DL) models 
