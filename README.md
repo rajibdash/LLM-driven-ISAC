@@ -14,10 +14,10 @@ downstream tasks. Moreover, we might develop an innovative ISAC specific context
 readable prompts, dynamically guiding the LLM’s reasoning without retraining and ensuring robust generalization to 
 unseen scenarios. To the best of knowledge, this is the first simulation work leveraging the property of LLM in ISAC 
 systems. Extensive simulations will demonstrate that LLMI-ISAC achieves significant superiority in sensing accuracy gain, 
-communication reliability, and environmental robustness, compared to state-of-the-art DL based ISAC methods.Hopefully, 
+communication reliability, and environmental robustness, compared to state-of-the-art DL based ISAC methods. Hopefully, 
 multi-user ISAC signals will be considered for simulation work of this PoC and plotting the performance graphs as well.
 
-### Design details, Notes, Repo directory and Simulation ideas
+### System Design details, Notes, Repo directory and Simulation ideas
 
 <mark>Coming soon...</mark>
 
