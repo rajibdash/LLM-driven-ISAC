@@ -35,7 +35,7 @@ multi-user ISAC signals will be considered for simulation work of this PoC and p
 |   - V2X Doppler & LoS Blockage      - Pilot/Sensing (DMRS)    - Exposed via PyBind11 (Zero-Copy)  |
 |                                     - Multi-User Data (PDSCH)                                     |
 +-------------------------------------------------|-------------------------------------------------+
-                                                  |  isac_cpp_phy (PyBind11 C++ <-> Python Bridge)
+                                                  |  isac_physical (PyBind11 C++ <-> Python Bridge)
                                                   |  [NOTE: It is the compiled Python extension binary (.so / .pyd)
                                                   |  generated from the physical/ directory via CMakeLists.txt and
                                                   |  physical/src/pybind_wrapper.cpp]
