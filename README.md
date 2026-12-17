@@ -40,12 +40,19 @@ So, hopefully the system architecture would be splited decision making into two 
 ```text
 
 LLM-ISAC-PoC/
-├── .github/                            # [CI/CD & GITHUB WORKFLOWS]
+├── .github/                            # [CI/CD pipeline & GITHUB WORKFLOWS]
 │   ├── workflows/
 │   │   ├── ci_cpp_python_tests.yml     # Runs CMake build, CTest, & Pytest on every push/PR/commit
 │   │   └── poc_benchmark_smoke.yml     # Runs a fast zero-shot benchmark & uploads plots as artifacts
 │   └── PULL_REQUEST_TEMPLATE.md        # Checklist for PHYSICAL math, agent schema, & test coverage
 |
+├── docker/                             # [DOCKER PACKAGING & CONTAINERS]
+│   ├── Dockerfile.gpu                  # CUDA + CMake + Eigen + PyTorch GPU runtime image
+│   ├── Dockerfile.cpu                  # Lightweight CPU image for CI & local laptop testing
+│   ├── docker-compose.yml              # One-command launch mounting ./outputs & HF cache
+│   └── .dockerignore                   # Excludes build/, __pycache__/, and large checkpoints
+│
+├── pyproject.toml                      # [PYTHON PACKAGING] Defines `llm-isac` CLI executable
 ├── README.md                           # Architecture overview, setup, & reproduction guide to refer
 ├── CMakeLists.txt                      # Root CMake build file for C++ PHY & PyBind11 module
 ├── pytest.ini                          # Pytest configuration for Python unit & integration tests
