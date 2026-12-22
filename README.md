@@ -5,6 +5,18 @@
   <b>A Large Language Model Empowered ISAC (Integrated Sensing and Communication) System.</b>
 </p>
 
+<p align="center">
+  <a href="#summaryabstarct">Summary</a> |
+  <a href="#reference-paper">Paper</a> |
+  <a href="#system-architecture">Architecture</a> |
+  <a href="#repoproject-structure-draft">Project structure</a> |
+  <a href="#quick-start">Quick start</a> |
+  <a href="#tool-versions">Tool versions</a> |
+  <a href="#ci-workflows">CI workflows</a> |
+  <a href="#results">Results</a> |
+  <a href="#license-and-copyright">License</a>
+</p>
+
 ### Summary/Abstarct
 
 In my understanding, today Deep learning (DL) Ops has become pivotal in advancing the ISAC systems with environmental 
@@ -258,6 +270,31 @@ docker compose -f docker/docker-compose.yml run --rm cpu run-all --waveform ofdm
 To use another LLM, set `model.llm` in the training configuration to any Hugging Face causal language model. The value `tiny`
 is a random-weight stand-in for offline tests. For the slow-loop agent, `llm-isac evaluate --agent-llm <instruct-model>`
 replaces the built-in rules; every reply is checked against a JSON schema and invalid replies fall back to the rules.
+
+### Tool versions
+
+Minimum or pinned versions used by the build files:
+
+| Tool | Version | Set in |
+|---|---|---|
+| [Python](https://www.python.org/downloads/) | 3.9+ | `pyproject.toml` |
+| [C++](https://en.cppreference.com/w/cpp/17) | 17 | `CMakeLists.txt` |
+| [CMake](https://cmake.org/download/) | 3.18+ | `CMakeLists.txt` |
+| [pybind11](https://github.com/pybind/pybind11/releases) | 2.12+ | `requirements.txt` |
+| [GoogleTest](https://github.com/google/googletest/releases/tag/v1.15.2) | 1.15.2 | `CMakeLists.txt` |
+| [pytest](https://docs.pytest.org/en/stable/changelog.html) | 7.4+ | `requirements.txt` |
+| [PyTorch](https://pytorch.org/get-started/previous-versions/) | 2.2+ | `requirements.txt` |
+| [Transformers](https://github.com/huggingface/transformers/releases) | 4.40+ | `requirements.txt` |
+| [NumPy](https://numpy.org/news/#releases) | 1.24+ | `requirements.txt` |
+| [Matplotlib](https://matplotlib.org/stable/users/release_notes.html) | 3.7+ | `requirements.txt` |
+| [CUDA](https://developer.nvidia.com/cuda-12-1-0-download-archive) | 12.1 | `docker/Dockerfile.gpu` |
+
+### CI workflows
+
+| Workflow | Runs on | What it does |
+|---|---|---|
+| [C++ and Python tests](https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml) | Every push and pull request | Builds the engine, runs CTest and Pytest, builds and installs the wheel |
+| [PoC benchmark smoke run](https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/poc_benchmark_smoke.yml) | Pull requests, or started by hand | Runs the whole pipeline with a tiny model and uploads the figures |
 
 ### Results
 
