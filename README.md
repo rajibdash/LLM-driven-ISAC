@@ -6,6 +6,22 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml"><img alt="CI" src="https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml/badge.svg?branch=main"></a>
+  <a href="docker/"><img alt="Docker files" src="https://img.shields.io/badge/Docker-CPU%20%7C%20GPU-2496ED?logo=docker&amp;logoColor=white"></a>
+  <a href="https://www.python.org/"><img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&amp;logoColor=white"></a>
+  <a href="https://en.cppreference.com/w/cpp/17"><img alt="C++17" src="https://img.shields.io/badge/C++-17-00599C?logo=cplusplus&amp;logoColor=white"></a>
+  <a href="https://cmake.org/"><img alt="CMake" src="https://img.shields.io/badge/CMake-3.18+-064F8C?logo=cmake&amp;logoColor=white"></a>
+  <a href="https://pybind11.readthedocs.io/"><img alt="pybind11" src="https://img.shields.io/badge/pybind11-2.12+-4B8BBE"></a>
+  <a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?logo=pytorch&amp;logoColor=white"></a>
+  <a href="https://huggingface.co/docs/transformers"><img alt="Transformers" src="https://img.shields.io/badge/Transformers-4.40+-FFD21E?logo=huggingface&amp;logoColor=white"></a>
+  <a href="https://numpy.org/"><img alt="NumPy" src="https://img.shields.io/badge/NumPy-1.24+-013243?logo=numpy&amp;logoColor=white"></a>
+  <a href="https://matplotlib.org/"><img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-3.7+-11557C"></a>
+  <a href="https://google.github.io/googletest/"><img alt="GoogleTest" src="https://img.shields.io/badge/GoogleTest-1.15.2-4285F4"></a>
+  <a href="https://pytest.org/"><img alt="pytest" src="https://img.shields.io/badge/pytest-7.4+-0A9EDC?logo=pytest&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-green"></a>
+</p>
+
+<p align="center">
   <a href="#summaryabstarct">Summary</a> |
   <a href="#reference-paper">Paper</a> |
   <a href="#system-architecture">Architecture</a> |
