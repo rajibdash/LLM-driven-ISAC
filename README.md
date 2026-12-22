@@ -57,10 +57,6 @@ multi-user ISAC signals will be considered for simulation work of this PoC and p
 
 This PoC follows the paper in this repository, [LLM empowered-ISAC.pdf](LLM%20empowered-ISAC.pdf):
 
-> Q. Cheng, Z. Shi, W. Yuan, D. Jayalath, Y. Ma, S. Li, D. W. K. Ng, "LLM-ISAC: A Large Language Model Empowered
-> Integrated Sensing and Communication System," IEEE GLOBECOM 2025, pp. 4915-4920,
-> [doi:10.1109/GLOBECOM59602.2025.11432346](https://doi.org/10.1109/GLOBECOM59602.2025.11432346).
-
 It is an independent implementation, not the authors' code. [docs/PAPER_ALIGNMENT.md](docs/PAPER_ALIGNMENT.md) maps every
 equation to code and lists where the PoC differs from the paper.
 
