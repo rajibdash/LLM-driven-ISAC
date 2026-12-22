@@ -71,11 +71,10 @@ equation to code and lists where the PoC differs from the paper.
  environment -----> [2. ISAC-specific context prompt, Fig. 3] --------+
 ```
 
-1. **Signal encoder**: turns the delay-Doppler-spatial cube into tokens.
-2. **Context prompt**: describes signal, channel, deployment and task goals as structured text.
-3. **Fusion**: combines both with cross-attention and a gate driven by SNR and task weights.
-4. **Multi-task decoder**: a frozen pre-trained LLM with trainable LoRA matrices, plus output layers. It is trained with the
-   joint loss of Eq. (18).
+1. **Signal encoder**: Turns the delay-Doppler-spatial cube into tokens.
+2. **Context prompt**: Describes signal, channel, deployment and task goals as structured text.
+3. **Fusion**: Combines both with cross-attention and a gate driven by SNR and task weights.
+4. **Multi-task decoder**: A frozen pre-trained LLM with trainable LoRA matrices, plus output layers. It is trained with the joint loss of Eq. (18).
 
 ### Waveforms
 
