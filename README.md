@@ -52,8 +52,6 @@ multi-user ISAC signals will be considered for simulation work of this PoC and p
 
 ## System Design details, Notes, Repo directory and Simulation ideas
 
-<mark>Coming soon...</mark>
-
 ### Reference paper
 
 This PoC follows the paper in this repository, [LLM empowered-ISAC.pdf](LLM%20empowered-ISAC.pdf):
@@ -441,16 +439,12 @@ All figures are in [outputs/figures/](outputs/figures/), the full numbers in [ou
 
 ### Disclaimer
 
-<mark>Coming soon...</mark>
-
 This is a research proof of concept based on simulation. It is not validated on radio hardware and must not be used for
 safety-related decisions. It is not affiliated with or endorsed by the authors of the paper. The baseline networks are compact
 stand-ins for the methods the paper compares with, so results here do not rank the original methods.
 
 
 ### License and copyright
-
-<mark>Coming soon...</mark>
 
 The source code is released under the [MIT License](LICENSE), copyright (c) 2026 Rajib Kumar Dash.
 
