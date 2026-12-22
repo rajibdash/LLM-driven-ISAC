@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml"><img alt="CI" src="https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml"><img alt="CI workflow" src="https://img.shields.io/github/actions/workflow/status/rajibdash/LLM-driven-ISAC/ci_cpp_python_tests.yml?branch=main&amp;label=CI%20workflow&amp;logo=githubactions&amp;logoColor=white"></a>
   <a href="docker/"><img alt="Docker files" src="https://img.shields.io/badge/Docker-CPU%20%7C%20GPU-2496ED?logo=docker&amp;logoColor=white"></a>
   <a href="https://www.python.org/"><img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&amp;logoColor=white"></a>
   <a href="https://en.cppreference.com/w/cpp/17"><img alt="C++17" src="https://img.shields.io/badge/C++-17-00599C?logo=cplusplus&amp;logoColor=white"></a>
@@ -23,14 +23,15 @@
 
 <p align="center">
   <a href="#summaryabstarct">Summary</a> |
-  <a href="#reference-paper">Paper</a> |
+  <a href="#system-design-details-notes-repo-directory-and-simulation-ideas">System design</a> |
   <a href="#system-architecture">Architecture</a> |
+  <a href="#implementation-status">Implementation status</a> |
   <a href="#repoproject-structure-draft">Project structure</a> |
-  <a href="#quick-start">Quick start</a> |
+  <a href="#getting-started">Getting started</a> |
   <a href="#tool-versions">Tool versions</a> |
   <a href="#ci-workflows">CI workflows</a> |
   <a href="#results">Results</a> |
-  <a href="#license-and-copyright">License</a>
+  <a href="#project-information">Project information</a>
 </p>
 
 ### Summary/Abstarct
@@ -158,6 +159,24 @@ So, hopefully the system architecture would be splited decision making into two 
     
   * A Slow Loop (Semantic & MLOps Plane in Python): Which monitors high-level KPIs (communication SINR, radar Cramér-Rao Bound, target clutter changes). When unexpected environmental drift is detected, the LLM interprets telemetry, updates optimization weights, or triggers fine-tuning/re-deployment of the neural beamforming model. Also, helps in automated evaluation & performance plotting.
 
+### Implementation status
+
+How the design above maps to the code in this repository:
+
+| Design element | Status | Where |
+|---|---|---|
+| Multi-user channel with Doppler, LoS blockage and beam squint | Done; one data stream, users are moving reflectors | `physical/include/ofdm_channel.hpp` |
+| OFDM grid with PDCCH, DMRS and PDSCH | Done; OTFS added from the paper | `physical/src/dds_generator.cpp` |
+| 2D-FFT delay-Doppler-spatial cube | Done | `physical/include/dds_processor.hpp` |
+| `isac_physical` Python bridge | Done | `physical/src/pybind_wrapper.cpp` |
+| DDS transformer, signal projector, frozen LLM | Done; LoRA added from the paper | `aimlops/models/` |
+| Environment monitor, prompt builder, PHY tool guardrails | Done | `aimlops/agents/` |
+| Range, velocity, AoA, channel gain and symbol outputs | Done | `aimlops/models/heads.py` |
+| Automated evaluation and plots | Done | `aimlops/evaluation/` |
+| LibTorch or TensorRT models in the fast loop | Not implemented; the models run in PyTorch | - |
+| Radar Cramér-Rao bound as a KPI | Not implemented; the monitor uses paths, LoS share, Doppler and delay spread | - |
+| Agent-triggered fine-tuning or re-deployment | Not implemented; the agent only changes PHY settings | - |
+
 ### Repo/Project structure (Draft)
 
 ```text
@@ -249,6 +268,8 @@ Files added beyond the draft structure above:
 | `docs/PAPER_ALIGNMENT.md` | Equation-to-code map, assumptions, differences |
 | `Makefile`, `CITATION.cff`, `.dockerignore` | Shortcuts, citation data, effective Docker ignore file |
 
+## Getting started
+
 ### Quick start
 
 You need Python 3.9 or newer and a C++17 compiler. CMake and Ninja come from `requirements.txt`.
@@ -264,6 +285,8 @@ scripts/run_full_poc.sh --train configs/train_smoke.yaml --outputs build/smoke  
 scripts/run_full_poc.sh     # full PoC, OFDM and OTFS; downloads DistilGPT-2
 ```
 
+### Command line
+
 Install the `llm-isac` command, or build a wheel:
 
 ```bash
@@ -273,15 +296,30 @@ llm-isac run-all --waveform otfs       # pretrain, align, baseline, evaluate, pl
 python -m build                        # wheel and source package in dist/
 ```
 
-Single stages are `pretrain`, `align`, `baseline`, `evaluate` and `plot`. Docker:
+| Command | Purpose |
+|---|---|
+| `simulate` | Simulate frames and score the classical receiver |
+| `pretrain` | Stage 1: masked pre-training of the DDS encoder |
+| `align` | Stage 2: train fusion, projector, LoRA and task heads |
+| `baseline` | Train the conventional DL baselines |
+| `evaluate` | Benchmark all methods on seen and unseen environments |
+| `plot` | Draw the figures |
+| `run-all` | All of the above except `simulate` |
+
+### Docker
 
 ```bash
 docker compose -f docker/docker-compose.yml run --rm cpu run-all --waveform ofdm
 ```
 
-To use another LLM, set `model.llm` in the training configuration to any Hugging Face causal language model. The value `tiny`
-is a random-weight stand-in for offline tests. For the slow-loop agent, `llm-isac evaluate --agent-llm <instruct-model>`
-replaces the built-in rules; every reply is checked against a JSON schema and invalid replies fall back to the rules.
+Use the `gpu` service for the CUDA image. The images have not been built or tested yet.
+
+### Changing the LLM
+
+- **Signal model:** set `model.llm` in the training configuration to any Hugging Face causal language model. The value `tiny` is
+  a random-weight stand-in for offline tests.
+- **Slow-loop agent:** `llm-isac evaluate --agent-llm <instruct-model>` replaces the built-in rules. Every reply is checked
+  against a JSON schema, and invalid replies fall back to the rules.
 
 ### Tool versions
 
@@ -308,7 +346,9 @@ Minimum or pinned versions used by the build files:
 | [C++ and Python tests](https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/ci_cpp_python_tests.yml) | Every push and pull request | Builds the engine, runs CTest and Pytest, builds and installs the wheel |
 | [PoC benchmark smoke run](https://github.com/rajibdash/LLM-driven-ISAC/actions/workflows/poc_benchmark_smoke.yml) | Pull requests, or started by hand | Runs the whole pipeline with a tiny model and uploads the figures |
 
-### Results
+## Results
+
+### Setup and findings
 
 Measured with [configs/train_poc.yaml](configs/train_poc.yaml): DistilGPT-2 backbone, 600 training steps per learned model on
 nominal frames only, 512 test frames per point, one random seed. Lower NMSE and BER are better.
@@ -325,7 +365,11 @@ nominal frames only, 512 test frames per point, one random seed. Lower NMSE and 
 
 The run is far smaller than the paper's (LLaMA-3-8B, 200 epochs on 10^6 samples), so it neither confirms nor refutes the paper.
 
-**OFDM, nominal environment, 4 dB**
+### Nominal environment
+
+SNR 4 dB.
+
+**OFDM**
 
 | Method | Range NMSE | Velocity NMSE | BER | Rate (bit/RE) |
 |---|---|---|---|---|
@@ -336,7 +380,7 @@ The run is far smaller than the paper's (LLaMA-3-8B, 200 epochs on 10^6 samples)
 | **LLM-ISAC** | 0.092 | 1.000 | 0.129 | 1.570 |
 | *Constant guess (no skill)* | 0.095 | 1.000 | - | - |
 
-**OTFS, nominal environment, 4 dB**
+**OTFS**
 
 | Method | Range NMSE | Velocity NMSE | BER | Rate (bit/RE) |
 |---|---|---|---|---|
@@ -347,9 +391,11 @@ The run is far smaller than the paper's (LLaMA-3-8B, 200 epochs on 10^6 samples)
 | **LLM-ISAC** | 0.090 | 1.000 | 0.135 | 1.441 |
 | *Constant guess (no skill)* | 0.095 | 1.000 | - | - |
 
-**Velocity in unseen environments, 4 dB, no retraining** (NMSE / RMSE in m/s)
+### Unseen environments
 
-OFDM:
+Velocity NMSE / RMSE in m/s at 4 dB, without retraining.
+
+**OFDM**
 
 | Scenario | Classical (peak + LMMSE) | 3D-CNN | Joint CNN | LLM-ISAC |
 |---|---|---|---|---|
@@ -361,7 +407,7 @@ OFDM:
 | `combined` | 0.000 / 0.0 | 1.008 / 45.5 | 1.009 / 45.6 | 1.000 / 45.4 |
 | `sub_thz` | 0.000 / 0.0 | 0.488 / 8.5 | 0.708 / 10.3 | 1.000 / 12.2 |
 
-OTFS:
+**OTFS**
 
 | Scenario | Classical (peak + LMMSE) | 3D-CNN | Joint CNN | LLM-ISAC |
 |---|---|---|---|---|
@@ -375,9 +421,13 @@ OTFS:
 NMSE divides by the signal energy, so compare methods within a row; use RMSE to compare rows with different speeds. `sub_thz`
 matches `nominal` because beam squint is negligible for 4 antennas and 0.1 % relative bandwidth.
 
-**Slow-loop agent:** the rule-based agent acts only when the receiver finds too few paths. For OTFS at 4 dB it raises the pilot
+### Slow-loop agent
+
+The rule-based agent acts only when the receiver finds too few paths. For OTFS at 4 dB it raises the pilot
 power from 20 to 26 dB, which lowers the classical velocity NMSE from 0.580 to 0.022 (nominal). For OFDM it finds all paths and
 changes nothing. The rules were adjusted after checking them on these scenarios, so this is a demonstration, not a blind test.
+
+### Figures
 
 | OFDM | OTFS |
 |---|---|
@@ -386,6 +436,8 @@ changes nothing. The rules were adjusted after checking them on these scenarios,
 | ![OFDM delay-Doppler map](outputs/figures/ofdm/dds_map.png) | ![OTFS delay-Doppler map](outputs/figures/otfs/dds_map.png) |
 
 All figures are in [outputs/figures/](outputs/figures/), the full numbers in [outputs/results/](outputs/results/).
+
+## Project information
 
 ### Disclaimer
 
