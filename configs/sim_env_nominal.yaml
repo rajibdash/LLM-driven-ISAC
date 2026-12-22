@@ -1,0 +1,37 @@
+# Author: Rajib Dash
+# Nominal (training) environment: TDL-C, speeds up to 20 m/s, 3 users, LoS, full-buffer load.
+#
+# The grid is a reduced version of paper Table I (M=128, N=512, 15 kHz) that trains on a CPU.
+# It keeps the paper's 1.92 MHz bandwidth, i.e. its 156 m bistatic delay bin, and samples one
+# symbol in `symbol_stride` so 32 symbols still span 25.6 ms and resolve 3.3 m/s.
+name: nominal
+sim:
+  waveform: ofdm            # ofdm | otfs (override with --waveform)
+  carrier_hz: 3.5e9
+  subcarrier_spacing_hz: 30.0e3
+  n_subcarriers: 64
+  n_symbols: 32
+  symbol_stride: 24
+  n_rx: 4
+  n_tx: 4
+  n_tx_active: 1            # 1 = widest beam
+  modulation_order: 32
+  pilot_boost_db: 20.0      # OTFS embedded pilot
+  pilot_stride: 4           # OFDM pilot comb
+  control_symbols: 2        # OFDM control region
+  channel_profile: TDL-C
+  delay_spread_s: 600.0e-9
+  max_delay_bin: 10
+  blockage_probability: 0.0
+  n_users: 3
+  n_report: 3               # targets the models estimate (nearest first)
+  min_speed_mps: 0.0
+  max_speed_mps: 20.0
+  snr_min_db: 0.0
+  snr_max_db: 10.0
+context:                    # deployment part of the prompt (paper Fig. 3)
+  deployment: Urban canyon
+  building_spacing_m: [20, 60]
+  max_acceleration_mps2: 3.0
+  alpha_comm: 0.5
+  alpha_sense: 0.5

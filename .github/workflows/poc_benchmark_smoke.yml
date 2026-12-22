@@ -1,0 +1,30 @@
+# Author: Rajib Dash
+name: PoC benchmark smoke run
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      # Random-weight LLM and a few steps: checks the pipeline, not the performance.
+      - run: scripts/run_full_poc.sh --train configs/train_smoke.yaml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-figures
+          path: |
+            outputs/figures/
+            outputs/results/

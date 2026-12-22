@@ -1,0 +1,37 @@
+# Author: Rajib Dash
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "llm-isac"
+version = "0.1.0"
+description = "Proof of concept of an LLM-empowered integrated sensing and communication system"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Rajib Dash" }]
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.2",
+  "transformers>=4.40",
+  "pyyaml>=6.0",
+  "matplotlib>=3.7",
+  "jsonschema>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pybind11>=2.12", "cmake>=3.18", "ninja"]
+
+[project.scripts]
+llm-isac = "aimlops.cli:main"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.18"
+wheel.packages = ["aimlops"]
+wheel.exclude = ["aimlops/tests/**"]
+sdist.exclude = ["*.pdf", "outputs/**", ".github/**"]
+
+[tool.scikit-build.cmake.define]
+ISAC_BUILD_TESTS = "OFF"

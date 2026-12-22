@@ -1,0 +1,18 @@
+# Author: Rajib Dash
+# Paper Sec. IV-A settings: LLaMA-3-8B, batch 64, lr 1e-3. NOT run or verified in this repo.
+# 1e6 samples x 60 % training split / batch 64 = 9375 steps per epoch, times 200 epochs.
+# LLaMA-3 is gated: accept its licence on Hugging Face and log in first.
+seed: 7
+model:
+  llm: meta-llama/Meta-Llama-3-8B
+  d_model: 256
+  n_heads: 8
+  n_blocks: 2
+  patch: [8, 16]
+  lora_rank: 8
+  lora_alpha: 16
+loss: {range: 1.0, velocity: 1.0, comm: 0.5, aux: 0.1}
+stage1: {steps: 20000, batch_size: 64, lr: 1.0e-3, mask_ratio: 0.4}
+stage2: {steps: 1875000, batch_size: 64, lr: 1.0e-3, freeze_encoder: false}
+baseline: {steps: 1875000, batch_size: 64, lr: 1.0e-3}
+eval: {snr_db: [0, 2, 4, 6, 8, 10], frames: 4096, batch_size: 32, scenario_snr_db: 4.0}

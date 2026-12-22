@@ -1,0 +1,23 @@
+# Author: Rajib Dash
+# Out-of-distribution test environments. Nothing here is ever used for training.
+# Each scenario overrides the nominal environment.
+base: sim_env_nominal.yaml
+scenarios:
+  - name: paper_unseen      # paper Sec. IV-B: TDL-B, 20-40 m/s
+    sim: {channel_profile: TDL-B, min_speed_mps: 20.0, max_speed_mps: 40.0}
+  - name: v2x_fast          # above 40 m/s
+    sim: {channel_profile: TDL-B, min_speed_mps: 40.0, max_speed_mps: 50.0}
+    context: {deployment: Highway V2X, building_spacing_m: [60, 200]}
+  - name: blockage_60       # LoS lost in 60 % of frames
+    sim: {blockage_probability: 0.6}
+  - name: users_8           # 8 users; the nearest 3 are scored, the rest are clutter
+    sim: {n_users: 8}
+  - name: combined          # all of the above at once
+    sim: {channel_profile: TDL-B, min_speed_mps: 40.0, max_speed_mps: 50.0,
+          blockage_probability: 0.6, n_users: 8}
+    context: {deployment: Dense highway V2X, building_spacing_m: [60, 200]}
+  - name: sub_thz           # 140 GHz carrier, 123 MHz bandwidth, beam squint (OFDM path only)
+    waveforms: [ofdm]
+    sim: {carrier_hz: 140.0e9, subcarrier_spacing_hz: 1.92e6, symbol_stride: 38,
+          delay_spread_s: 9.375e-9}
+    context: {deployment: Sub-THz hotspot, building_spacing_m: [5, 20]}

@@ -25,6 +25,61 @@ multi-user ISAC signals will be considered for simulation work of this PoC and p
 
 <mark>Coming soon...</mark>
 
+### Reference paper
+
+This PoC follows the paper in this repository, [LLM empowered-ISAC.pdf](LLM%20empowered-ISAC.pdf):
+
+> Q. Cheng, Z. Shi, W. Yuan, D. Jayalath, Y. Ma, S. Li, D. W. K. Ng, "LLM-ISAC: A Large Language Model Empowered
+> Integrated Sensing and Communication System," IEEE GLOBECOM 2025, pp. 4915-4920,
+> [doi:10.1109/GLOBECOM59602.2025.11432346](https://doi.org/10.1109/GLOBECOM59602.2025.11432346).
+
+It is an independent implementation, not the authors' code. [docs/PAPER_ALIGNMENT.md](docs/PAPER_ALIGNMENT.md) maps every
+equation to code and lists where the PoC differs from the paper.
+
+### Paper model
+
+```text
+ received signal --> [1. Delay-Doppler-spatial encoder] --+
+                      delay-Doppler attention, Eq. (8-9)  |
+                      spatial attention, Eq. (10-12)      v
+                                              [3. Cross-modal fusion] --> [4. Frozen LLM + LoRA] --> range, velocity (NMSE)
+                                               two-way attention + gate    Eq. (15), task heads      symbols (BER)
+                                               Eq. (13-14)            ^    Eq. (16-17)
+ environment -----> [2. ISAC-specific context prompt, Fig. 3] --------+
+```
+
+1. **Signal encoder**: turns the delay-Doppler-spatial cube into tokens.
+2. **Context prompt**: describes signal, channel, deployment and task goals as structured text.
+3. **Fusion**: combines both with cross-attention and a gate driven by SNR and task weights.
+4. **Multi-task decoder**: a frozen pre-trained LLM with trainable LoRA matrices, plus output layers. It is trained with the
+   joint loss of Eq. (18).
+
+### Waveforms
+
+Both waveforms share the same models, scenarios and metrics. Select one with `--waveform`.
+
+| | OFDM (default) | OTFS (paper) |
+|---|---|---|
+| Resource grid | PDCCH control, DMRS pilot comb, PDSCH data | Embedded pilot, Doppler guard, data |
+| Sensing map | 2D-FFT of the pilot comb | Pilot response in the delay-Doppler domain |
+| Equalizer | One-tap MMSE with antenna combining | LMMSE on the full delay-Doppler channel |
+| Beam squint | Yes | No |
+
+### Environments
+
+| Scenario | Channel | Speed | Change from training |
+|---|---|---|---|
+| `nominal` (training) | TDL-C | 0-20 m/s | - |
+| `paper_unseen` | TDL-B | 20-40 m/s | The paper's generalization test |
+| `v2x_fast` | TDL-B | 40-50 m/s | Highway V2X |
+| `blockage_60` | TDL-C | 0-20 m/s | LoS blocked in 60 % of frames |
+| `users_8` | TDL-C | 0-20 m/s | 8 users instead of 3 |
+| `combined` | TDL-B | 40-50 m/s | Speed, blockage and 8 users together |
+| `sub_thz` (OFDM) | TDL-C | 0-20 m/s | 140 GHz carrier, 123 MHz bandwidth |
+
+The default grid is a reduced version of the paper's Table I that trains on a CPU. The full 128 x 512 grid with LLaMA-3-8B is
+in [configs/sim_env_paper_table1.yaml](configs/sim_env_paper_table1.yaml) and [configs/train_paper.yaml](configs/train_paper.yaml).
+
 ### System architecture
 
 ```text
@@ -155,12 +210,149 @@ LLM-ISAC-PoC/
 
 ```
 
+### Additional files
+
+Files added beyond the draft structure above:
+
+| File | Purpose |
+|---|---|
+| `physical/include/dds_generator.hpp` | Declares `SimConfig` and `MultiUserDDSGenerator` |
+| `aimlops/config.py`, `data.py`, `metrics.py` | Configuration, simulated batches, NMSE/BER/rate |
+| `aimlops/models/cross_modal_fusion.py`, `lora.py`, `heads.py` | Paper Eq. (13)-(17) |
+| `aimlops/training/common.py` | Joint loss, optimizer loop, checkpoints |
+| `aimlops/tests/test_metrics.py`, `conftest.py` | Metric tests and shared fixtures |
+| `configs/sim_env_paper_table1.yaml`, `train_poc.yaml`, `train_paper.yaml`, `train_smoke.yaml` | Paper-scale environment and training settings |
+| `docs/PAPER_ALIGNMENT.md` | Equation-to-code map, assumptions, differences |
+| `Makefile`, `CITATION.cff`, `.dockerignore` | Shortcuts, citation data, effective Docker ignore file |
+
+### Quick start
+
+You need Python 3.9 or newer and a C++17 compiler. CMake and Ninja come from `requirements.txt`.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+scripts/build_cpp.sh        # C++ engine, Python module, C++ tests
+scripts/run_all_tests.sh    # CTest and Pytest
+
+scripts/run_full_poc.sh --train configs/train_smoke.yaml --outputs build/smoke   # quick offline check
+scripts/run_full_poc.sh     # full PoC, OFDM and OTFS; downloads DistilGPT-2
+```
+
+Install the `llm-isac` command, or build a wheel:
+
+```bash
+pip install .
+llm-isac simulate --waveform ofdm      # classical receiver only, no training
+llm-isac run-all --waveform otfs       # pretrain, align, baseline, evaluate, plot
+python -m build                        # wheel and source package in dist/
+```
+
+Single stages are `pretrain`, `align`, `baseline`, `evaluate` and `plot`. Docker:
+
+```bash
+docker compose -f docker/docker-compose.yml run --rm cpu run-all --waveform ofdm
+```
+
+To use another LLM, set `model.llm` in the training configuration to any Hugging Face causal language model. The value `tiny`
+is a random-weight stand-in for offline tests. For the slow-loop agent, `llm-isac evaluate --agent-llm <instruct-model>`
+replaces the built-in rules; every reply is checked against a JSON schema and invalid replies fall back to the rules.
+
+### Results
+
+Measured with [configs/train_poc.yaml](configs/train_poc.yaml): DistilGPT-2 backbone, 600 training steps per learned model on
+nominal frames only, 512 test frames per point, one random seed. Lower NMSE and BER are better.
+
+**In this short run LLM-ISAC did not learn sensing, and the paper's gains are not reproduced.**
+
+- **Sensing:** LLM-ISAC scores the same as always guessing the typical target, for both waveforms and all scenarios. Its
+  velocity error therefore stays the same in unseen environments, but that is not robustness.
+- **Communication:** all learned detectors lower the BER slightly below the LMMSE equalizer they start from. LLM-ISAC is level
+  with the plain CNNs.
+- **Classical receiver:** the pilot peak detector is the best velocity estimator everywhere and needs no training.
+- **Unseen environments:** the velocity estimates of the CNN baselines, trained up to 20 m/s, become as bad as a constant guess
+  above 40 m/s.
+
+The run is far smaller than the paper's (LLaMA-3-8B, 200 epochs on 10^6 samples), so it neither confirms nor refutes the paper.
+
+**OFDM, nominal environment, 4 dB**
+
+| Method | Range NMSE | Velocity NMSE | BER | Rate (bit/RE) |
+|---|---|---|---|---|
+| Classical (peak + LMMSE) | 0.000 | 0.000 | 0.134 | 1.513 |
+| 3D-CNN | 0.029 | 0.488 | - | - |
+| Joint CNN | 0.047 | 0.708 | 0.129 | 1.570 |
+| Comm-only CNN | - | - | 0.129 | 1.569 |
+| **LLM-ISAC** | 0.092 | 1.000 | 0.129 | 1.570 |
+| *Constant guess (no skill)* | 0.095 | 1.000 | - | - |
+
+**OTFS, nominal environment, 4 dB**
+
+| Method | Range NMSE | Velocity NMSE | BER | Rate (bit/RE) |
+|---|---|---|---|---|
+| Classical (peak + LMMSE) | 0.098 | 0.580 | 0.141 | 1.385 |
+| 3D-CNN | 0.064 | 0.914 | - | - |
+| Joint CNN | 0.077 | 0.991 | 0.135 | 1.444 |
+| Comm-only CNN | - | - | 0.135 | 1.443 |
+| **LLM-ISAC** | 0.090 | 1.000 | 0.135 | 1.441 |
+| *Constant guess (no skill)* | 0.095 | 1.000 | - | - |
+
+**Velocity in unseen environments, 4 dB, no retraining** (NMSE / RMSE in m/s)
+
+OFDM:
+
+| Scenario | Classical (peak + LMMSE) | 3D-CNN | Joint CNN | LLM-ISAC |
+|---|---|---|---|---|
+| `nominal` | 0.000 / 0.0 | 0.488 / 8.4 | 0.708 / 10.2 | 1.000 / 12.1 |
+| `paper_unseen` | 0.000 / 0.0 | 0.860 / 28.6 | 0.954 / 30.1 | 1.000 / 30.8 |
+| `v2x_fast` | 0.000 / 0.0 | 1.040 / 46.2 | 1.028 / 46.0 | 1.000 / 45.4 |
+| `blockage_60` | 0.000 / 0.0 | 0.491 / 8.5 | 0.715 / 10.2 | 1.000 / 12.1 |
+| `users_8` | 0.000 / 0.0 | 1.142 / 12.9 | 0.986 / 12.0 | 1.000 / 12.1 |
+| `combined` | 0.000 / 0.0 | 1.008 / 45.5 | 1.009 / 45.6 | 1.000 / 45.4 |
+| `sub_thz` | 0.000 / 0.0 | 0.488 / 8.5 | 0.708 / 10.3 | 1.000 / 12.2 |
+
+OTFS:
+
+| Scenario | Classical (peak + LMMSE) | 3D-CNN | Joint CNN | LLM-ISAC |
+|---|---|---|---|---|
+| `nominal` | 0.580 / 9.2 | 0.914 / 11.5 | 0.991 / 12.0 | 1.000 / 12.1 |
+| `paper_unseen` | 0.234 / 14.9 | 0.945 / 30.0 | 0.993 / 30.7 | 1.000 / 30.8 |
+| `v2x_fast` | 0.194 / 20.0 | 0.985 / 45.0 | 0.997 / 45.3 | 1.000 / 45.4 |
+| `blockage_60` | 0.580 / 9.2 | 0.931 / 11.6 | 0.995 / 12.0 | 1.000 / 12.1 |
+| `users_8` | 0.398 / 7.6 | 0.895 / 11.4 | 0.986 / 12.0 | 1.000 / 12.1 |
+| `combined` | 0.313 / 25.4 | 0.991 / 45.1 | 0.997 / 45.3 | 1.000 / 45.4 |
+
+NMSE divides by the signal energy, so compare methods within a row; use RMSE to compare rows with different speeds. `sub_thz`
+matches `nominal` because beam squint is negligible for 4 antennas and 0.1 % relative bandwidth.
+
+**Slow-loop agent:** the rule-based agent acts only when the receiver finds too few paths. For OTFS at 4 dB it raises the pilot
+power from 20 to 26 dB, which lowers the classical velocity NMSE from 0.580 to 0.022 (nominal). For OFDM it finds all paths and
+changes nothing. The rules were adjusted after checking them on these scenarios, so this is a demonstration, not a blind test.
+
+| OFDM | OTFS |
+|---|---|
+| ![OFDM velocity NMSE](outputs/figures/ofdm/fig5_velocity_nmse.png) | ![OTFS velocity NMSE](outputs/figures/otfs/fig5_velocity_nmse.png) |
+| ![OFDM BER](outputs/figures/ofdm/fig6_ber.png) | ![OTFS BER](outputs/figures/otfs/fig6_ber.png) |
+| ![OFDM delay-Doppler map](outputs/figures/ofdm/dds_map.png) | ![OTFS delay-Doppler map](outputs/figures/otfs/dds_map.png) |
+
+All figures are in [outputs/figures/](outputs/figures/), the full numbers in [outputs/results/](outputs/results/).
+
 ### Disclaimer
 
 <mark>Coming soon...</mark>
+
+This is a research proof of concept based on simulation. It is not validated on radio hardware and must not be used for
+safety-related decisions. It is not affiliated with or endorsed by the authors of the paper. The baseline networks are compact
+stand-ins for the methods the paper compares with, so results here do not rank the original methods.
 
 
 ### License and copyright
 
 <mark>Coming soon...</mark>
+
+The source code is released under the [MIT License](LICENSE), copyright (c) 2026 Rajib Kumar Dash.
+
+The paper is copyright IEEE and is not covered by the MIT License. Pre-trained models keep their own licences; LLaMA-3 requires
+accepting Meta's licence on Hugging Face.
 

@@ -1,0 +1,30 @@
+# Author: Rajib Dash
+# Full paper Table I grid with OTFS. Needs a large GPU; use with train_paper.yaml.
+name: paper_table1
+sim:
+  waveform: otfs
+  carrier_hz: 3.5e9
+  subcarrier_spacing_hz: 15.0e3
+  n_subcarriers: 128
+  n_symbols: 512
+  symbol_stride: 1
+  n_rx: 4
+  n_tx: 4
+  n_tx_active: 1
+  modulation_order: 32
+  pilot_boost_db: 30.0
+  channel_profile: TDL-C
+  delay_spread_s: 600.0e-9
+  max_delay_bin: 10
+  n_users: 8
+  n_report: 8
+  min_speed_mps: 0.0
+  max_speed_mps: 20.0
+  snr_min_db: 0.0
+  snr_max_db: 10.0
+context:
+  deployment: Urban canyon
+  building_spacing_m: [20, 60]
+  max_acceleration_mps2: 3.0
+  alpha_comm: 0.5
+  alpha_sense: 0.5

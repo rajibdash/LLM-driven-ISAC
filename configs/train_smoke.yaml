@@ -1,0 +1,9 @@
+# Author: Rajib Dash
+# Seconds-long offline run for CI. Checks the plumbing; the resulting numbers mean nothing.
+seed: 7
+model: {llm: tiny, d_model: 32, n_heads: 2, n_blocks: 1, patch: [8, 8], lora_rank: 4, lora_alpha: 8}
+loss: {range: 1.0, velocity: 1.0, comm: 0.5, aux: 0.1}
+stage1: {steps: 4, batch_size: 8, lr: 1.0e-3, mask_ratio: 0.4}
+stage2: {steps: 4, batch_size: 8, lr: 1.0e-3, freeze_encoder: false}
+baseline: {steps: 4, batch_size: 8, lr: 1.0e-3}
+eval: {snr_db: [0, 10], frames: 16, batch_size: 8, scenario_snr_db: 4.0}

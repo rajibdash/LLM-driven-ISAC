@@ -1,0 +1,26 @@
+# Author: Rajib Dash
+# docker compose -f docker/docker-compose.yml run --rm cpu run-all --waveform ofdm
+# docker compose -f docker/docker-compose.yml run --rm gpu run-all --waveform ofdm
+x-common: &common
+  volumes:
+    - ../outputs:/app/outputs
+    - hf-cache:/root/.cache/huggingface
+  environment:
+    HF_TOKEN: ${HF_TOKEN:-}   # only needed for gated models such as LLaMA-3
+
+services:
+  cpu:
+    <<: *common
+    image: llm-isac:cpu
+    build: {context: .., dockerfile: docker/Dockerfile.cpu}
+  gpu:
+    <<: *common
+    image: llm-isac:gpu
+    build: {context: .., dockerfile: docker/Dockerfile.gpu}
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+volumes:
+  hf-cache:

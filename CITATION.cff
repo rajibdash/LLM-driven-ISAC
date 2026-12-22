@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it together with the paper it is based on.
+title: LLM-driven-ISAC (PoC)
+version: 0.1.0
+type: software
+authors:
+  - family-names: Dash
+    given-names: Rajib
+references:
+  - type: conference-paper
+    title: "LLM-ISAC: A Large Language Model Empowered Integrated Sensing and Communication System"
+    doi: 10.1109/GLOBECOM59602.2025.11432346
+    year: 2025
+    authors:
+      - {family-names: Cheng, given-names: Qingqing}
+      - {family-names: Shi, given-names: Zhenguo}
+      - {family-names: Yuan, given-names: Weijie}
+      - {family-names: Jayalath, given-names: Dhammika}
+      - {family-names: Ma, given-names: Yiyan}
+      - {family-names: Li, given-names: Shuangyang}
+      - {family-names: Ng, given-names: Derrick Wing Kwan}
+    collection-title: 2025 IEEE Global Communications Conference (GLOBECOM)
+    start: 4915
+    end: 4920

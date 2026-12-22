@@ -1,0 +1,16 @@
+# Author: Rajib Dash
+# CPU-sized training with a small but genuinely pre-trained LLM.
+seed: 7
+model:
+  llm: distilgpt2           # any Hugging Face causal LM, or "tiny" (random weights, offline)
+  d_model: 128
+  n_heads: 4
+  n_blocks: 2
+  patch: [8, 8]             # delay x Doppler cells per token
+  lora_rank: 8
+  lora_alpha: 16
+loss: {range: 1.0, velocity: 1.0, comm: 0.5, aux: 0.1}   # Eq. (18); aux = AoA + gain (README)
+stage1: {steps: 300, batch_size: 32, lr: 1.0e-3, mask_ratio: 0.4}
+stage2: {steps: 600, batch_size: 32, lr: 1.0e-3, freeze_encoder: false}
+baseline: {steps: 600, batch_size: 32, lr: 1.0e-3}
+eval: {snr_db: [0, 2, 4, 6, 8, 10], frames: 512, batch_size: 64, scenario_snr_db: 4.0}

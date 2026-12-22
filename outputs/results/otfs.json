@@ -1,0 +1,933 @@
+{
+  "waveform": "otfs",
+  "llm": "distilgpt2",
+  "frames": 512,
+  "scenario_snr_db": 4.0,
+  "seen": "nominal",
+  "snr_sweep": {
+    "0": {
+      "classical": {
+        "range_rmse": 382.2604064941406,
+        "range_nmse": 0.15926231443881989,
+        "velocity_rmse": 11.108903884887695,
+        "velocity_nmse": 0.8478293418884277,
+        "ber": 0.23493340070857557,
+        "rate_bit_per_re": 0.7171839422239885
+      },
+      "llm_isac": {
+        "range_rmse": 288.1239318847656,
+        "range_nmse": 0.09048009663820267,
+        "velocity_rmse": 12.064815521240234,
+        "velocity_nmse": 1.0000169277191162,
+        "aoa_rmse": 34.93834686279297,
+        "gain_rmse": 2.722790479660034,
+        "ber": 0.22622354196947675,
+        "rate_bit_per_re": 0.768054662680792
+      },
+      "cnn3d": {
+        "range_rmse": 262.44775390625,
+        "range_nmse": 0.07507236301898956,
+        "velocity_rmse": 11.846380233764648,
+        "velocity_nmse": 0.9641339182853699,
+        "aoa_rmse": 34.92786407470703,
+        "gain_rmse": 2.603311777114868
+      },
+      "conv_joint": {
+        "range_rmse": 272.7954406738281,
+        "range_nmse": 0.08110891282558441,
+        "velocity_rmse": 12.045900344848633,
+        "velocity_nmse": 0.996883749961853,
+        "aoa_rmse": 34.94440841674805,
+        "gain_rmse": 2.6479997634887695,
+        "ber": 0.2243274777434593,
+        "rate_bit_per_re": 0.7794052527793203
+      },
+      "conv_comm": {
+        "ber": 0.22364899391351745,
+        "rate_bit_per_re": 0.7834912207974678
+      }
+    },
+    "2": {
+      "classical": {
+        "range_rmse": 355.22259521484375,
+        "range_nmse": 0.1375293880701065,
+        "velocity_rmse": 10.47716999053955,
+        "velocity_nmse": 0.7541435360908508,
+        "ber": 0.18673010537790696,
+        "rate_bit_per_re": 1.0260177727512325
+      },
+      "llm_isac": {
+        "range_rmse": 288.12109375,
+        "range_nmse": 0.0904783084988594,
+        "velocity_rmse": 12.064813613891602,
+        "velocity_nmse": 1.0000168085098267,
+        "aoa_rmse": 34.938331604003906,
+        "gain_rmse": 2.722799062728882,
+        "ber": 0.1790081645167151,
+        "rate_bit_per_re": 1.0820464065437276
+      },
+      "cnn3d": {
+        "range_rmse": 253.82315063476562,
+        "range_nmse": 0.07021935284137726,
+        "velocity_rmse": 11.702718734741211,
+        "velocity_nmse": 0.9408915638923645,
+        "aoa_rmse": 34.92372512817383,
+        "gain_rmse": 2.5501513481140137
+      },
+      "conv_joint": {
+        "range_rmse": 270.4053649902344,
+        "range_nmse": 0.07969386875629425,
+        "velocity_rmse": 12.029998779296875,
+        "velocity_nmse": 0.9942535758018494,
+        "aoa_rmse": 34.94350814819336,
+        "gain_rmse": 2.6268062591552734,
+        "ber": 0.17808099791061047,
+        "rate_bit_per_re": 1.0889046635407444
+      },
+      "conv_comm": {
+        "ber": 0.1779140738553779,
+        "rate_bit_per_re": 1.090142422056917
+      }
+    },
+    "4": {
+      "classical": {
+        "range_rmse": 299.9364013671875,
+        "range_nmse": 0.09805115312337875,
+        "velocity_rmse": 9.188140869140625,
+        "velocity_nmse": 0.5799909830093384,
+        "ber": 0.1413508925327035,
+        "rate_bit_per_re": 1.3848493557756907
+      },
+      "llm_isac": {
+        "range_rmse": 288.11749267578125,
+        "range_nmse": 0.09047604352235794,
+        "velocity_rmse": 12.064811706542969,
+        "velocity_nmse": 1.000016450881958,
+        "aoa_rmse": 34.938323974609375,
+        "gain_rmse": 2.7227931022644043,
+        "ber": 0.13498336437136627,
+        "rate_bit_per_re": 1.4413452886392066
+      },
+      "cnn3d": {
+        "range_rmse": 242.98565673828125,
+        "range_nmse": 0.06435105204582214,
+        "velocity_rmse": 11.535528182983398,
+        "velocity_nmse": 0.9141995310783386,
+        "aoa_rmse": 34.921417236328125,
+        "gain_rmse": 2.4878523349761963
+      },
+      "conv_joint": {
+        "range_rmse": 266.0060119628906,
+        "range_nmse": 0.07712181657552719,
+        "velocity_rmse": 12.009552001953125,
+        "velocity_nmse": 0.9908767342567444,
+        "aoa_rmse": 34.94489288330078,
+        "gain_rmse": 2.591196298599243,
+        "ber": 0.13469834438590117,
+        "rate_bit_per_re": 1.4439129947102414
+      },
+      "conv_comm": {
+        "ber": 0.13476420557776161,
+        "rate_bit_per_re": 1.4433193603623613
+      }
+    },
+    "6": {
+      "classical": {
+        "range_rmse": 212.42825317382812,
+        "range_nmse": 0.049183439463377,
+        "velocity_rmse": 6.34288215637207,
+        "velocity_nmse": 0.2764008045196533,
+        "ber": 0.09951654478561046,
+        "rate_bit_per_re": 1.7889975285726003
+      },
+      "llm_isac": {
+        "range_rmse": 288.11309814453125,
+        "range_nmse": 0.09047329425811768,
+        "velocity_rmse": 12.064809799194336,
+        "velocity_nmse": 1.0000160932540894,
+        "aoa_rmse": 34.93831253051758,
+        "gain_rmse": 2.7227747440338135,
+        "ber": 0.09488071175508721,
+        "rate_bit_per_re": 1.839074682496842
+      },
+      "cnn3d": {
+        "range_rmse": 230.850830078125,
+        "range_nmse": 0.058084096759557724,
+        "velocity_rmse": 11.369148254394531,
+        "velocity_nmse": 0.8880181908607483,
+        "aoa_rmse": 34.91680145263672,
+        "gain_rmse": 2.4246113300323486
+      },
+      "conv_joint": {
+        "range_rmse": 258.8721923828125,
+        "range_nmse": 0.07304073125123978,
+        "velocity_rmse": 11.989485740661621,
+        "velocity_nmse": 0.987568199634552,
+        "aoa_rmse": 34.94969940185547,
+        "gain_rmse": 2.5433809757232666,
+        "ber": 0.09491676507994186,
+        "rate_bit_per_re": 1.838680615173892
+      },
+      "conv_comm": {
+        "ber": 0.09489007994186047,
+        "rate_bit_per_re": 1.8389722799975852
+      }
+    },
+    "8": {
+      "classical": {
+        "range_rmse": 102.77745819091797,
+        "range_nmse": 0.011513042263686657,
+        "velocity_rmse": 3.6471073627471924,
+        "velocity_nmse": 0.09138251096010208,
+        "ber": 0.06174685456031977,
+        "rate_bit_per_re": 2.236199545870646
+      },
+      "llm_isac": {
+        "range_rmse": 288.1100769042969,
+        "range_nmse": 0.09047138690948486,
+        "velocity_rmse": 12.064809799194336,
+        "velocity_nmse": 1.0000160932540894,
+        "aoa_rmse": 34.93830108642578,
+        "gain_rmse": 2.7227725982666016,
+        "ber": 0.05947663063226744,
+        "rate_bit_per_re": 2.2663558990303834
+      },
+      "cnn3d": {
+        "range_rmse": 220.12994384765625,
+        "range_nmse": 0.05281443148851395,
+        "velocity_rmse": 11.229753494262695,
+        "velocity_nmse": 0.8663761019706726,
+        "aoa_rmse": 34.91358947753906,
+        "gain_rmse": 2.372901201248169
+      },
+      "conv_joint": {
+        "range_rmse": 249.58120727539062,
+        "range_nmse": 0.067891925573349,
+        "velocity_rmse": 11.974640846252441,
+        "velocity_nmse": 0.9851242303848267,
+        "aoa_rmse": 34.956565856933594,
+        "gain_rmse": 2.494149684906006,
+        "ber": 0.059199275526889535,
+        "rate_bit_per_re": 2.270070420221292
+      },
+      "conv_comm": {
+        "ber": 0.059077772983284885,
+        "rate_bit_per_re": 2.2716997687106177
+      }
+    },
+    "10": {
+      "classical": {
+        "range_rmse": 45.72978591918945,
+        "range_nmse": 0.0022792539093643427,
+        "velocity_rmse": 1.7948503494262695,
+        "velocity_nmse": 0.022132093086838722,
+        "ber": 0.031242619004360466,
+        "rate_bit_per_re": 2.685532225557428
+      },
+      "llm_isac": {
+        "range_rmse": 288.1063232421875,
+        "range_nmse": 0.09046903997659683,
+        "velocity_rmse": 12.064807891845703,
+        "velocity_nmse": 1.0000157356262207,
+        "aoa_rmse": 34.938289642333984,
+        "gain_rmse": 2.7227683067321777,
+        "ber": 0.03110209620276163,
+        "rate_bit_per_re": 2.6878726963725623
+      },
+      "cnn3d": {
+        "range_rmse": 213.48651123046875,
+        "range_nmse": 0.04967469722032547,
+        "velocity_rmse": 11.157039642333984,
+        "velocity_nmse": 0.8551926612854004,
+        "aoa_rmse": 34.91321563720703,
+        "gain_rmse": 2.3503804206848145
+      },
+      "conv_joint": {
+        "range_rmse": 240.51951599121094,
+        "range_nmse": 0.06305143982172012,
+        "velocity_rmse": 11.967472076416016,
+        "velocity_nmse": 0.9839450120925903,
+        "aoa_rmse": 34.96592330932617,
+        "gain_rmse": 2.45705509185791,
+        "ber": 0.030359738372093024,
+        "rate_bit_per_re": 2.700290039849585
+      },
+      "conv_comm": {
+        "ber": 0.03023113871729651,
+        "rate_bit_per_re": 2.7024502736881932
+      }
+    }
+  },
+  "scenarios": {
+    "nominal": {
+      "methods": {
+        "classical": {
+          "range_rmse": 299.9364013671875,
+          "range_nmse": 0.09805115312337875,
+          "velocity_rmse": 9.188140869140625,
+          "velocity_nmse": 0.5799909830093384,
+          "ber": 0.1413508925327035,
+          "rate_bit_per_re": 1.3848493557756907
+        },
+        "llm_isac": {
+          "range_rmse": 288.11749267578125,
+          "range_nmse": 0.09047604352235794,
+          "velocity_rmse": 12.064811706542969,
+          "velocity_nmse": 1.000016450881958,
+          "aoa_rmse": 34.938323974609375,
+          "gain_rmse": 2.7227931022644043,
+          "ber": 0.13498336437136627,
+          "rate_bit_per_re": 1.4413452886392066
+        },
+        "cnn3d": {
+          "range_rmse": 242.98565673828125,
+          "range_nmse": 0.06435105204582214,
+          "velocity_rmse": 11.535528182983398,
+          "velocity_nmse": 0.9141995310783386,
+          "aoa_rmse": 34.921417236328125,
+          "gain_rmse": 2.4878523349761963
+        },
+        "conv_joint": {
+          "range_rmse": 266.0060119628906,
+          "range_nmse": 0.07712181657552719,
+          "velocity_rmse": 12.009552001953125,
+          "velocity_nmse": 0.9908767342567444,
+          "aoa_rmse": 34.94489288330078,
+          "gain_rmse": 2.591196298599243,
+          "ber": 0.13469834438590117,
+          "rate_bit_per_re": 1.4439129947102414
+        },
+        "conv_comm": {
+          "ber": 0.13476420557776161,
+          "rate_bit_per_re": 1.4433193603623613
+        }
+      },
+      "regimes": [],
+      "agent": {
+        "source": "rules",
+        "decision": {
+          "reasoning": "regimes: none; only 3.0 of 4 paths found, strengthen pilots",
+          "actions": [
+            {
+              "tool": "set_pilot_boost",
+              "arguments": {
+                "db": 26
+              }
+            }
+          ]
+        },
+        "results": [
+          {
+            "tool": "set_pilot_boost",
+            "accepted": true,
+            "message": "pilot boost 26.0 dB"
+          }
+        ]
+      },
+      "methods_after_agent": {
+        "classical": {
+          "range_rmse": 45.72978591918945,
+          "range_nmse": 0.0022792539093643427,
+          "velocity_rmse": 1.7948503494262695,
+          "velocity_nmse": 0.022132093086838722,
+          "ber": 0.1358009515806686,
+          "rate_bit_per_re": 1.4339984457054278
+        },
+        "llm_isac": {
+          "range_rmse": 288.1161193847656,
+          "range_nmse": 0.0904751792550087,
+          "velocity_rmse": 12.064811706542969,
+          "velocity_nmse": 1.000016450881958,
+          "aoa_rmse": 34.93831253051758,
+          "gain_rmse": 2.722776412963867,
+          "ber": 0.12998132040334304,
+          "rate_bit_per_re": 1.4869032016143453
+        },
+        "cnn3d": {
+          "range_rmse": 230.8049774169922,
+          "range_nmse": 0.05806102603673935,
+          "velocity_rmse": 11.08083438873291,
+          "velocity_nmse": 0.8435501456260681,
+          "aoa_rmse": 34.93796920776367,
+          "gain_rmse": 2.435572862625122
+        },
+        "conv_joint": {
+          "range_rmse": 257.20928955078125,
+          "range_nmse": 0.07210538536310196,
+          "velocity_rmse": 11.947192192077637,
+          "velocity_nmse": 0.9806132316589355,
+          "aoa_rmse": 34.944602966308594,
+          "gain_rmse": 2.554603338241577,
+          "ber": 0.12983597156613372,
+          "rate_bit_per_re": 1.4882428839896467
+        },
+        "conv_comm": {
+          "ber": 0.13000743777252907,
+          "rate_bit_per_re": 1.4866625734249896
+        }
+      }
+    },
+    "paper_unseen": {
+      "methods": {
+        "classical": {
+          "range_rmse": 188.12733459472656,
+          "range_nmse": 0.03857431188225746,
+          "velocity_rmse": 14.920629501342773,
+          "velocity_nmse": 0.2341851145029068,
+          "ber": 0.14462408021438952,
+          "rate_bit_per_re": 1.3564420007162021
+        },
+        "llm_isac": {
+          "range_rmse": 288.1159362792969,
+          "range_nmse": 0.09047507494688034,
+          "velocity_rmse": 30.831979751586914,
+          "velocity_nmse": 0.9999719262123108,
+          "aoa_rmse": 34.93831253051758,
+          "gain_rmse": 4.738542079925537,
+          "ber": 0.1379161746002907,
+          "rate_bit_per_re": 1.4151187934601008
+        },
+        "cnn3d": {
+          "range_rmse": 250.77613830566406,
+          "range_nmse": 0.06854357570409775,
+          "velocity_rmse": 29.97860336303711,
+          "velocity_nmse": 0.9453828930854797,
+          "aoa_rmse": 34.91050720214844,
+          "gain_rmse": 4.54827880859375
+        },
+        "conv_joint": {
+          "range_rmse": 259.3760070800781,
+          "range_nmse": 0.07332531362771988,
+          "velocity_rmse": 30.721702575683594,
+          "velocity_nmse": 0.9928314685821533,
+          "aoa_rmse": 34.94774627685547,
+          "gain_rmse": 4.368232250213623,
+          "ber": 0.13757153888081394,
+          "rate_bit_per_re": 1.4181823772868334
+        },
+        "conv_comm": {
+          "ber": 0.13758686864098837,
+          "rate_bit_per_re": 1.4180460028170068
+        }
+      },
+      "regimes": [
+        "high_mobility",
+        "weak_los",
+        "dense_users",
+        "long_delay_spread"
+      ],
+      "agent": {
+        "source": "rules",
+        "decision": {
+          "reasoning": "regimes: high_mobility, weak_los, dense_users, long_delay_spread; only 3.7 of 4 paths found, strengthen pilots",
+          "actions": [
+            {
+              "tool": "set_pilot_boost",
+              "arguments": {
+                "db": 26
+              }
+            }
+          ]
+        },
+        "results": [
+          {
+            "tool": "set_pilot_boost",
+            "accepted": true,
+            "message": "pilot boost 26.0 dB"
+          }
+        ]
+      },
+      "methods_after_agent": {
+        "classical": {
+          "range_rmse": 0.0,
+          "range_nmse": 0.0,
+          "velocity_rmse": 0.0,
+          "velocity_nmse": 0.0,
+          "ber": 0.13990336573401163,
+          "rate_bit_per_re": 1.397548108751896
+        },
+        "llm_isac": {
+          "range_rmse": 288.1158752441406,
+          "range_nmse": 0.09047503024339676,
+          "velocity_rmse": 30.831981658935547,
+          "velocity_nmse": 0.9999719858169556,
+          "aoa_rmse": 34.93830871582031,
+          "gain_rmse": 4.738551616668701,
+          "ber": 0.13404739734738372,
+          "rate_bit_per_re": 1.4497899644425731
+        },
+        "cnn3d": {
+          "range_rmse": 237.4776153564453,
+          "range_nmse": 0.061466675251722336,
+          "velocity_rmse": 29.555702209472656,
+          "velocity_nmse": 0.9188985228538513,
+          "aoa_rmse": 34.919639587402344,
+          "gain_rmse": 4.350923538208008
+        },
+        "conv_joint": {
+          "range_rmse": 253.00082397460938,
+          "range_nmse": 0.06976509839296341,
+          "velocity_rmse": 30.644309997558594,
+          "velocity_nmse": 0.9878355860710144,
+          "aoa_rmse": 34.947147369384766,
+          "gain_rmse": 4.307106971740723,
+          "ber": 0.13385520757630814,
+          "rate_bit_per_re": 1.4515284981783094
+        },
+        "conv_comm": {
+          "ber": 0.13401531840479652,
+          "rate_bit_per_re": 1.4500800407902408
+        }
+      }
+    },
+    "v2x_fast": {
+      "methods": {
+        "classical": {
+          "range_rmse": 178.8830108642578,
+          "range_nmse": 0.034876469522714615,
+          "velocity_rmse": 19.996633529663086,
+          "velocity_nmse": 0.19440212845802307,
+          "ber": 0.144482421875,
+          "rate_bit_per_re": 1.3576626785196135
+        },
+        "llm_isac": {
+          "range_rmse": 288.11309814453125,
+          "range_nmse": 0.09047329425811768,
+          "velocity_rmse": 45.353031158447266,
+          "velocity_nmse": 0.9999998211860657,
+          "aoa_rmse": 35.34199523925781,
+          "gain_rmse": 4.740912914276123,
+          "ber": 0.13782504769258722,
+          "rate_bit_per_re": 1.415928380194925
+        },
+        "cnn3d": {
+          "range_rmse": 267.1914367675781,
+          "range_nmse": 0.07781071215867996,
+          "velocity_rmse": 45.01316452026367,
+          "velocity_nmse": 0.9850683212280273,
+          "aoa_rmse": 35.31263732910156,
+          "gain_rmse": 4.7540082931518555
+        },
+        "conv_joint": {
+          "range_rmse": 262.1438903808594,
+          "range_nmse": 0.0748986303806305,
+          "velocity_rmse": 45.286903381347656,
+          "velocity_nmse": 0.9970858097076416,
+          "aoa_rmse": 35.341957092285156,
+          "gain_rmse": 4.410953998565674,
+          "ber": 0.1375076648800872,
+          "rate_bit_per_re": 1.4187507075834356
+        },
+        "conv_comm": {
+          "ber": 0.13742278343023256,
+          "rate_bit_per_re": 1.419506213403052
+        }
+      },
+      "regimes": [
+        "high_mobility",
+        "weak_los",
+        "dense_users",
+        "long_delay_spread"
+      ],
+      "agent": {
+        "source": "rules",
+        "decision": {
+          "reasoning": "regimes: high_mobility, weak_los, dense_users, long_delay_spread; only 3.7 of 4 paths found, strengthen pilots",
+          "actions": [
+            {
+              "tool": "set_pilot_boost",
+              "arguments": {
+                "db": 26
+              }
+            }
+          ]
+        },
+        "results": [
+          {
+            "tool": "set_pilot_boost",
+            "accepted": true,
+            "message": "pilot boost 26.0 dB"
+          }
+        ]
+      },
+      "methods_after_agent": {
+        "classical": {
+          "range_rmse": 21.546998977661133,
+          "range_nmse": 0.0005060203257016838,
+          "velocity_rmse": 2.2907798290252686,
+          "velocity_nmse": 0.0025512557476758957,
+          "ber": 0.1399448128633721,
+          "rate_bit_per_re": 1.3971833343642939
+        },
+        "llm_isac": {
+          "range_rmse": 288.1133728027344,
+          "range_nmse": 0.0904734656214714,
+          "velocity_rmse": 45.353031158447266,
+          "velocity_nmse": 0.9999998211860657,
+          "aoa_rmse": 35.34198760986328,
+          "gain_rmse": 4.740909576416016,
+          "ber": 0.13391737827034883,
+          "rate_bit_per_re": 1.450965938046563
+        },
+        "cnn3d": {
+          "range_rmse": 254.01675415039062,
+          "range_nmse": 0.07032651454210281,
+          "velocity_rmse": 44.726070404052734,
+          "velocity_nmse": 0.9725430011749268,
+          "aoa_rmse": 35.312129974365234,
+          "gain_rmse": 4.638857364654541
+        },
+        "conv_joint": {
+          "range_rmse": 256.78228759765625,
+          "range_nmse": 0.07186617702245712,
+          "velocity_rmse": 45.23374557495117,
+          "velocity_nmse": 0.9947464466094971,
+          "aoa_rmse": 35.340911865234375,
+          "gain_rmse": 4.367867946624756,
+          "ber": 0.1338035406068314,
+          "rate_bit_per_re": 1.4519961368367116
+        },
+        "conv_comm": {
+          "ber": 0.13393157249273255,
+          "rate_bit_per_re": 1.450837522309688
+        }
+      }
+    },
+    "blockage_60": {
+      "methods": {
+        "classical": {
+          "range_rmse": 299.9364013671875,
+          "range_nmse": 0.09805115312337875,
+          "velocity_rmse": 9.188140869140625,
+          "velocity_nmse": 0.5799909830093384,
+          "ber": 0.29296023346656974,
+          "rate_bit_per_re": 0.42827147753844397
+        },
+        "llm_isac": {
+          "range_rmse": 288.11822509765625,
+          "range_nmse": 0.09047651290893555,
+          "velocity_rmse": 12.064813613891602,
+          "velocity_nmse": 1.000016689300537,
+          "aoa_rmse": 34.938323974609375,
+          "gain_rmse": 2.722801923751831,
+          "ber": 0.28826648800872096,
+          "rate_bit_per_re": 0.4485725938876161
+        },
+        "cnn3d": {
+          "range_rmse": 249.02694702148438,
+          "range_nmse": 0.06759072095155716,
+          "velocity_rmse": 11.642894744873047,
+          "velocity_nmse": 0.9312965273857117,
+          "aoa_rmse": 34.93583679199219,
+          "gain_rmse": 2.5373265743255615
+        },
+        "conv_joint": {
+          "range_rmse": 266.6484375,
+          "range_nmse": 0.077494777739048,
+          "velocity_rmse": 12.034470558166504,
+          "velocity_nmse": 0.9949929118156433,
+          "aoa_rmse": 34.951927185058594,
+          "gain_rmse": 2.614337921142578,
+          "ber": 0.287769406340843,
+          "rate_bit_per_re": 0.45075293153474616
+        },
+        "conv_comm": {
+          "ber": 0.28614558730014533,
+          "rate_bit_per_re": 0.45791620153604806
+        }
+      },
+      "regimes": [
+        "weak_los"
+      ],
+      "agent": {
+        "source": "rules",
+        "decision": {
+          "reasoning": "regimes: weak_los; only 2.4 of 4 paths found, strengthen pilots",
+          "actions": [
+            {
+              "tool": "set_pilot_boost",
+              "arguments": {
+                "db": 26
+              }
+            }
+          ]
+        },
+        "results": [
+          {
+            "tool": "set_pilot_boost",
+            "accepted": true,
+            "message": "pilot boost 26.0 dB"
+          }
+        ]
+      },
+      "methods_after_agent": {
+        "classical": {
+          "range_rmse": 45.72978591918945,
+          "range_nmse": 0.0022792539093643427,
+          "velocity_rmse": 1.7948503494262695,
+          "velocity_nmse": 0.022132093086838722,
+          "ber": 0.2771438953488372,
+          "rate_bit_per_re": 0.49876667861770635
+        },
+        "llm_isac": {
+          "range_rmse": 288.1163635253906,
+          "range_nmse": 0.09047534316778183,
+          "velocity_rmse": 12.064811706542969,
+          "velocity_nmse": 1.0000163316726685,
+          "aoa_rmse": 34.93831253051758,
+          "gain_rmse": 2.7227859497070312,
+          "ber": 0.27203085256177323,
+          "rate_bit_per_re": 0.5228406577398741
+        },
+        "cnn3d": {
+          "range_rmse": 237.93568420410156,
+          "range_nmse": 0.06170402839779854,
+          "velocity_rmse": 11.277660369873047,
+          "velocity_nmse": 0.8737838864326477,
+          "aoa_rmse": 34.94099807739258,
+          "gain_rmse": 2.479301929473877
+        },
+        "conv_joint": {
+          "range_rmse": 260.981201171875,
+          "range_nmse": 0.074235700070858,
+          "velocity_rmse": 11.990941047668457,
+          "velocity_nmse": 0.9878079891204834,
+          "aoa_rmse": 34.95200729370117,
+          "gain_rmse": 2.5893123149871826,
+          "ber": 0.2715093568313954,
+          "rate_bit_per_re": 0.5253318720920953
+        },
+        "conv_comm": {
+          "ber": 0.2694137218386628,
+          "rate_bit_per_re": 0.5354101146090294
+        }
+      }
+    },
+    "users_8": {
+      "methods": {
+        "classical": {
+          "range_rmse": 166.55723571777344,
+          "range_nmse": 0.1574549525976181,
+          "velocity_rmse": 7.607723236083984,
+          "velocity_nmse": 0.3976265788078308,
+          "ber": 0.15569330259811046,
+          "rate_bit_per_re": 1.2634398214828402
+        },
+        "llm_isac": {
+          "range_rmse": 580.6441650390625,
+          "range_nmse": 1.9135925769805908,
+          "velocity_rmse": 12.064811706542969,
+          "velocity_nmse": 1.000016450881958,
+          "aoa_rmse": 34.93832015991211,
+          "gain_rmse": 3.7914512157440186,
+          "ber": 0.1486648914425872,
+          "rate_bit_per_re": 1.3219507282756162
+        },
+        "cnn3d": {
+          "range_rmse": 496.9969177246094,
+          "range_nmse": 1.401963472366333,
+          "velocity_rmse": 11.415227890014648,
+          "velocity_nmse": 0.8952311873435974,
+          "aoa_rmse": 34.94623947143555,
+          "gain_rmse": 3.5211682319641113
+        },
+        "conv_joint": {
+          "range_rmse": 528.3047485351562,
+          "range_nmse": 1.5841575860977173,
+          "velocity_rmse": 11.977642059326172,
+          "velocity_nmse": 0.9856180548667908,
+          "aoa_rmse": 34.95016860961914,
+          "gain_rmse": 3.5905158519744873,
+          "ber": 0.14816837754360465,
+          "rate_bit_per_re": 1.3261548554399765
+        },
+        "conv_comm": {
+          "ber": 0.14798498819040698,
+          "rate_bit_per_re": 1.327710058833075
+        }
+      },
+      "regimes": [
+        "high_mobility",
+        "weak_los",
+        "dense_users",
+        "long_delay_spread"
+      ],
+      "agent": {
+        "source": "rules",
+        "decision": {
+          "reasoning": "regimes: high_mobility, weak_los, dense_users, long_delay_spread; only 5.6 of 9 paths found, strengthen pilots",
+          "actions": [
+            {
+              "tool": "set_pilot_boost",
+              "arguments": {
+                "db": 26
+              }
+            }
+          ]
+        },
+        "results": [
+          {
+            "tool": "set_pilot_boost",
+            "accepted": true,
+            "message": "pilot boost 26.0 dB"
+          }
+        ]
+      },
+      "methods_after_agent": {
+        "classical": {
+          "range_rmse": 0.0,
+          "range_nmse": 0.0,
+          "velocity_rmse": 0.0,
+          "velocity_nmse": 0.0,
+          "ber": 0.1422008425690407,
+          "rate_bit_per_re": 1.377432013312835
+        },
+        "llm_isac": {
+          "range_rmse": 580.6392822265625,
+          "range_nmse": 1.913560152053833,
+          "velocity_rmse": 12.064809799194336,
+          "velocity_nmse": 1.0000160932540894,
+          "aoa_rmse": 34.938316345214844,
+          "gain_rmse": 3.791407585144043,
+          "ber": 0.13598831531613373,
+          "rate_bit_per_re": 1.4323186872014666
+        },
+        "cnn3d": {
+          "range_rmse": 428.5028991699219,
+          "range_nmse": 1.0421658754348755,
+          "velocity_rmse": 11.100151062011719,
+          "velocity_nmse": 0.8464938402175903,
+          "aoa_rmse": 34.95512008666992,
+          "gain_rmse": 3.449239730834961
+        },
+        "conv_joint": {
+          "range_rmse": 482.57598876953125,
+          "range_nmse": 1.3217847347259521,
+          "velocity_rmse": 11.90714168548584,
+          "velocity_nmse": 0.9740495085716248,
+          "aoa_rmse": 34.95062255859375,
+          "gain_rmse": 3.5266711711883545,
+          "ber": 0.13574587799781976,
+          "rate_bit_per_re": 1.4344924685218707
+        },
+        "conv_comm": {
+          "ber": 0.13591847974200583,
+          "rate_bit_per_re": 1.432944609639514
+        }
+      }
+    },
+    "combined": {
+      "methods": {
+        "classical": {
+          "range_rmse": 98.80101013183594,
+          "range_nmse": 0.055405400693416595,
+          "velocity_rmse": 25.36362648010254,
+          "velocity_nmse": 0.312759131193161,
+          "ber": 0.22087714616642443,
+          "rate_bit_per_re": 0.8003176295626092
+        },
+        "llm_isac": {
+          "range_rmse": 580.63671875,
+          "range_nmse": 1.9135433435440063,
+          "velocity_rmse": 45.353031158447266,
+          "velocity_nmse": 0.9999998211860657,
+          "aoa_rmse": 35.34199523925781,
+          "gain_rmse": 6.08009672164917,
+          "ber": 0.21294541469840117,
+          "rate_bit_per_re": 0.8496692536483249
+        },
+        "cnn3d": {
+          "range_rmse": 574.6844482421875,
+          "range_nmse": 1.8745121955871582,
+          "velocity_rmse": 45.14114761352539,
+          "velocity_nmse": 0.9906779527664185,
+          "aoa_rmse": 35.318729400634766,
+          "gain_rmse": 6.109053611755371
+        },
+        "conv_joint": {
+          "range_rmse": 527.9244384765625,
+          "range_nmse": 1.5818774700164795,
+          "velocity_rmse": 45.28097152709961,
+          "velocity_nmse": 0.9968245625495911,
+          "aoa_rmse": 35.355865478515625,
+          "gain_rmse": 5.605867385864258,
+          "ber": 0.21198900799418605,
+          "rate_bit_per_re": 0.8557420132226838
+        },
+        "conv_comm": {
+          "ber": 0.2099055800327035,
+          "rate_bit_per_re": 0.8690628518032115
+        }
+      },
+      "regimes": [
+        "high_mobility",
+        "weak_los",
+        "dense_users",
+        "long_delay_spread"
+      ],
+      "agent": {
+        "source": "rules",
+        "decision": {
+          "reasoning": "regimes: high_mobility, weak_los, dense_users, long_delay_spread; only 7.0 of 9 paths found, strengthen pilots",
+          "actions": [
+            {
+              "tool": "set_pilot_boost",
+              "arguments": {
+                "db": 26
+              }
+            }
+          ]
+        },
+        "results": [
+          {
+            "tool": "set_pilot_boost",
+            "accepted": true,
+            "message": "pilot boost 26.0 dB"
+          }
+        ]
+      },
+      "methods_after_agent": {
+        "classical": {
+          "range_rmse": 3.9840407371520996,
+          "range_nmse": 9.009006316773593e-05,
+          "velocity_rmse": 2.390424966812134,
+          "velocity_nmse": 0.002778033958747983,
+          "ber": 0.20348070721293604,
+          "rate_bit_per_re": 0.9109445061263043
+        },
+        "llm_isac": {
+          "range_rmse": 580.629638671875,
+          "range_nmse": 1.9134966135025024,
+          "velocity_rmse": 45.35303497314453,
+          "velocity_nmse": 1.0,
+          "aoa_rmse": 35.34199523925781,
+          "gain_rmse": 6.0800065994262695,
+          "ber": 0.1960625227107558,
+          "rate_bit_per_re": 0.9608387113455676
+        },
+        "cnn3d": {
+          "range_rmse": 552.7197875976562,
+          "range_nmse": 1.7339609861373901,
+          "velocity_rmse": 44.873809814453125,
+          "velocity_nmse": 0.9789785742759705,
+          "aoa_rmse": 35.32440185546875,
+          "gain_rmse": 6.065614700317383
+        },
+        "conv_joint": {
+          "range_rmse": 511.0478210449219,
+          "range_nmse": 1.4823557138442993,
+          "velocity_rmse": 45.23716735839844,
+          "velocity_nmse": 0.9948968887329102,
+          "aoa_rmse": 35.35897445678711,
+          "gain_rmse": 5.556539535522461,
+          "ber": 0.1953090933866279,
+          "rate_bit_per_re": 0.9660000847026334
+        },
+        "conv_comm": {
+          "ber": 0.1937079851017442,
+          "rate_bit_per_re": 0.9770266803450564
+        }
+      }
+    }
+  }
+}

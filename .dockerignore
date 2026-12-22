@@ -1,0 +1,14 @@
+# Docker reads this file because the build context is the repository root.
+# Keep it identical to docker/.dockerignore.
+.git
+.github
+build
+dist
+outputs
+*.pdf
+**/__pycache__
+**/.pytest_cache
+.venv
+venv
+**/*.pt
+**/*.so

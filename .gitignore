@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LLM-ISAC generated files (figures and result reports are kept)
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
